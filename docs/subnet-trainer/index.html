@@ -3,40 +3,54 @@
 :root{color-scheme:dark;--bg:#10151d;--panel:#19222e;--line:#354353;--muted:#b1c2d1;--accent:#a8d8ec;--good:#a2dfb4;--bad:#ffc2aa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f1f5f9;font:16px/1.5 system-ui,sans-serif}main{max-width:650px;margin:0 auto;padding:36px 20px 48px}header p,.muted{color:var(--muted)}h1{font-size:clamp(25px,5vw,34px);margin:6px 0}h2{font-size:16px;margin:0 0 10px}.eyebrow{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);font-weight:700}section{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:22px;margin:20px 0}.options{display:flex;flex-wrap:wrap;gap:8px}button,input{font:inherit}button{cursor:pointer;border:1px solid var(--line);color:inherit;background:#263342;padding:10px 14px;border-radius:8px}button:hover{border-color:var(--accent)}button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button.primary{background:var(--accent);color:#101923;font-weight:700;border-color:var(--accent)}button[aria-pressed=true]{background:#314f60;border-color:var(--accent)}.stats,.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}.stats strong{display:block;font-size:24px;font-variant-numeric:tabular-nums}.stats small,.numbers small{color:var(--muted)}.numbers{grid-template-columns:1fr 1fr;margin:12px 0 24px}.numbers div{padding:14px 0;background:#101820;border-radius:10px}.numbers strong{display:block;font-size:clamp(42px,10vw,66px);line-height:1.2;font-variant-numeric:tabular-nums}sup{font-size:.55em}form label{display:block;font-weight:650;margin-bottom:8px}.entry{display:flex;gap:10px}input[type=text]{min-width:0;width:100%;background:#101820;color:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;font-size:24px;font-variant-numeric:tabular-nums}#feedback{min-height:3.2em;margin:14px 0 0}#feedback.good{color:var(--good)}#feedback.bad{color:var(--bad)}.bottom{display:flex;justify-content:space-between;align-items:center;gap:10px}details{color:var(--muted);margin:20px 0}summary{cursor:pointer}button:disabled{opacity:.45;cursor:default}@media(max-width:420px){section{padding:15px}.entry{flex-wrap:wrap}.entry button{width:100%}}
 
 [hidden]{display:none!important}select{font:inherit;color:inherit;background:#101820;border:1px solid var(--line);border-radius:8px;padding:9px;width:100%}.setting{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:15px}.setting label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}.checks{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:14px}.checks label{display:flex;align-items:center;gap:6px}input[type=checkbox]{accent-color:var(--accent)}.options button{padding:8px 12px}.numbers strong.sequence{font-size:clamp(22px,5vw,36px)}.numbers.single{grid-template-columns:1fr}.map{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:2px;margin:12px 0}.map span{font-size:clamp(8px,2.2vw,12px);font-variant-numeric:tabular-nums;text-align:center;padding:5px 0;border:1px solid transparent;border-radius:2px;color:var(--muted);background:#121b25}.map span.alt{background:#263442}.map span.start{font-weight:800;color:#fff}.map span.range{background:#35566a;color:#fff}.map span.target{background:#a8d8ec;color:#101923;font-weight:800}.map span.boundary{border-color:#a8d8ec;font-weight:800}.map span.reference{border-bottom-color:#899aab}.subdiv{display:flex;gap:2px;margin:4px 0}.subdiv span{background:#263442;border-radius:3px;text-align:center;font-size:12px;min-width:0;padding:5px 0}.subdiv span.active{background:#35566a;color:#fff;font-weight:700}.subrow{display:grid;grid-template-columns:38px 1fr;align-items:center;gap:4px}.subrow small{color:var(--muted)}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:8px 4px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}summary{font-weight:650}#timingControls{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}#timingControls button{font-size:13px;padding:6px 9px}#modeHint{margin:0 0 12px;font-size:13px}#visual{margin:12px 0 0}#visual summary{color:var(--accent)}#timingNote{font-size:12px}#feedback{min-height:2em}.version{color:var(--muted);font-size:12px}@media(max-width:420px){.setting{grid-template-columns:1fr}.map span{padding:3px 0}.bottom{flex-wrap:wrap}}
-</style></head>
+#listAnswer{font:inherit;font-size:18px;line-height:1.6;background:#101820;color:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0;width:100%;resize:vertical}#listAnswer:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.entry.listEntry{flex-direction:column}.map span.missed{background:#644238;color:#ffe0d0;border-color:#ffc2aa;font-weight:800}.map span.extra{border-color:#ffc2aa;color:#ffc2aa}#feedback{overflow-wrap:anywhere;white-space:pre-line}</style></head>
 <body><main>
 <header><div class="eyebrow">Corellia / Network+ practice</div><h1>Subnet Boundary Trainer</h1><p>Build automatic recall of powers of two and subnet boundaries.</p></header>
 <section aria-label="Practice settings">
-<div class="setting"><div><label for="mode">Practice mode</label><select id="mode"><option value="boundary">Subnet boundary</option><option value="multiples">Multiples recall</option><option value="missing">Missing boundary</option><option value="next">Next subnet</option><option value="cidr">CIDR → block size</option></select></div><div><label for="domain">Number range</label><select id="domain"><option value="0">All: 0–255</option><option value="100">Above 100: 101–255</option><option value="128">Upper half: 128–255</option></select></div></div>
+<div class="setting"><div><label for="mode">Practice mode</label><select id="mode"><option value="boundary">Subnet boundary</option><option value="multiples">Multiples recall</option><option value="missing">Missing boundary</option><option value="list">Full sequence recall</option><option value="next">Next subnet</option><option value="cidr">CIDR → block size</option></select></div><div><label for="domain">Number range</label><select id="domain"><option value="0">All: 0–255</option><option value="100">Above 100: 101–255</option><option value="128">Upper half: 128–255</option></select></div></div>
 <p id="modeHint" class="muted"></p><h2>Practice powers</h2><div class="options" id="powers"></div><div class="options" style="margin-top:10px"><button type="button" id="focus">Focus: 4 / 8 / 16 / 32</button><button type="button" id="all">All: 2–128</button></div>
 <div class="checks"><label><input type="checkbox" id="adaptive"> Adaptive practice</label><label><input type="checkbox" id="timed"> Optional timing</label><label><input type="checkbox" id="showMap" checked> Visual feedback</label></div>
 <p class="muted" style="font-size:12px;margin-bottom:0">Adaptive practice uses accuracy, never speed. Settings and practice history stay in this browser.</p>
 </section>
 <div class="stats" aria-label="Session statistics"><div><strong id="score">0/0</strong><small>Session correct</small></div><div><strong id="accuracy">—</strong><small>Accuracy</small></div><div><strong id="streak">0</strong><small>Streak</small></div></div>
 <section aria-label="Current question"><div class="numbers" id="numbers"><div><small id="leftLabel"></small><strong id="octet"></strong></div><div id="rightBox"><small id="rightLabel"></small><strong id="exponent"></strong></div></div>
-<form id="quiz" novalidate><label for="answer" id="answerLabel"></label><div class="entry"><input id="answer" type="text" inputmode="numeric" pattern="[0-9]{1,3}" maxlength="3" autocomplete="off" placeholder="Your answer"><button class="primary" id="submit" type="submit">Check</button></div></form>
+<form id="quiz" novalidate><label for="answer" id="answerLabel"></label><div class="entry" id="entry"><input id="answer" type="text" inputmode="numeric" pattern="[0-9]{1,3}" maxlength="3" autocomplete="off" placeholder="Your answer"><textarea id="listAnswer" rows="3" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Type your list here" hidden></textarea><button class="primary" id="submit" type="submit">Check</button></div></form>
 <p id="feedback" aria-live="polite">Type your answer, then press Enter.</p>
-<div class="bottom"><button id="skip" type="button">Skip / reveal</button><button id="discard" type="button">Discard question</button><span class="muted" style="font-size:12px">Enter: check / next</span></div>
+<div class="bottom"><button id="skip" type="button">Skip / reveal</button><button id="discard" type="button">Discard question</button><span id="keyboardHint" class="muted" style="font-size:12px">Enter: check / next</span></div>
 <div id="timingControls" hidden><button id="pause" type="button">Pause timing</button><button id="ignore" type="button">Ignore this time</button><span id="timingNote" class="muted" aria-live="polite"></span></div>
 <details id="visual" hidden><summary>Visual explanation</summary><p class="muted" id="visualCaption" style="font-size:13px"></p><div id="map" class="map" aria-hidden="true"></div><div id="subdivision"></div><p class="muted" id="anchor" style="font-size:13px"></p></details>
 </section>
 <section><details id="history" style="margin:0"><summary>Practice history · by power</summary><p class="muted" style="font-size:13px">Lifetime results for the selected mode and number range. Timing shows the median of the last 40 eligible correct answers per power; paused intervals are excluded. Focus loss, manually ignored samples, skips, and answers taking over 60 active seconds are not timed.</p><table><thead><tr><th>Power / block</th><th>Correct</th><th>Accuracy</th><th>Median time</th></tr></thead><tbody id="rows"></tbody></table><p id="storageNote" class="muted" style="font-size:12px"></p><div class="options"><button id="reset" type="button">Reset session</button><button id="clear" type="button">Clear saved history</button></div></details></section>
-<details><summary>How it works</summary><p>Find the greatest multiple no larger than the octet. For 43 with 2⁵ = 32, the range is 32–63. Enter 32. For next subnet mode, enter the first boundary strictly after the target, even when the target is already a boundary. Enter 256 for a rollover to 0 in the next octet.</p><p>Multiples and missing-boundary modes filter by the answer rather than an input octet. CIDR uses the last octet (/25–/31) and ignores the range filter. Skip/reveal counts as incorrect; discard is unscored. No question ever advances automatically.</p><p>Adaptive mode weights powers with more mistakes and sometimes repeats a missed question. Timing is off by default, stops on submission, and is never part of adaptive weighting.</p></details>
-<p class="version">v1.1 · Local practice only · No accounts, dependencies or network requests.</p>
+<details><summary>How it works</summary><p>Find the greatest multiple no larger than the octet. For 43 with 2⁵ = 32, the range is 32–63. Enter 32. For next subnet mode, enter the first boundary strictly after the target, even when the target is already a boundary. Enter 256 for a rollover to 0 in the next octet.</p><p>Multiples and missing-boundary modes filter by the answer rather than an input octet. CIDR uses the last octet (/25–/31) and ignores the range filter. Full sequence recall also ignores the range filter: enter every multiple from 0 to 255, in ascending order, separated by spaces, commas or newlines. Include 0; do not include 256. No count, hints or validation appear while typing. Skip/reveal counts as incorrect; discard is unscored. No question ever advances automatically.</p><p>Adaptive mode weights powers with more mistakes and sometimes repeats a missed question. Timing is off by default, stops on submission, and is never part of adaptive weighting.</p></details>
+<p class="version">v1.2 · Local practice only · No accounts, dependencies or network requests.</p>
 </main><script>
 const core=function core(){
  const randomInt=n=>Math.floor(Math.random()*n);
  const boundary=(n,e)=>Math.floor(n/2**e)*2**e;
  const minFor=domain=>domain===100?101:domain;
+ const gradeList=function gradeList(raw,e){
+ const expected=Array.from({length:256/2**e},(_,i)=>i*2**e);
+ const input=raw.trim();
+ if(!input||!/^\d+(?:[\s,]+\d+)*$/.test(input))return {valid:false,expected};
+ const values=input.split(/[\s,]+/).map(Number);
+ if(values.some(n=>!Number.isSafeInteger(n)))return {valid:false,expected};
+ const seen=new Set(),duplicates=new Set();
+ for(const n of values){if(seen.has(n))duplicates.add(n);seen.add(n);}
+ const missing=expected.filter(n=>!seen.has(n)),extra=[...seen].filter(n=>!expected.includes(n));
+ const ordered=values.every((n,i)=>i===0||n>values[i-1]);
+ return {valid:true,expected,values,missing,extra,duplicates:[...duplicates],ordered,ok:values.length===expected.length&&values.every((n,i)=>n===expected[i])};
+};
  const modes={
  boundary:{hint:'Find the lowest number in the range containing the octet.',label:'Lowest number in the range'},
  multiples:{hint:'Recall the product directly. The product is within the selected number range.',label:'Product'},
+ list:{hint:'List every multiple from 0 through 255 in ascending order. Include 0; exclude 256. No feedback until submission.',label:'All multiples (spaces, commas or newlines)'},
  missing:{hint:'Fill the missing multiple between its two neighbors. 256 is the next-octet boundary.',label:'Missing boundary'},
  next:{hint:'Find the first boundary strictly after the target. Use 256 for an octet rollover.',label:'Next subnet boundary'},
  cidr:{hint:'Recall the block size for a last-octet CIDR prefix (/25–/31).',label:'Block size'}
  };
  function makeQuestion(mode,e,domain,random=randomInt){
   const s=2**e,min=minFor(domain);
+  if(mode==='list')return {mode,e,octet:null,answer:null};
   if(mode==='cidr')return {mode,e,answer:s,octet:null};
   if(mode==='multiples'||mode==='missing'){
    const lo=Math.max(mode==='missing'?1:0,Math.ceil(min/s)),hi=Math.floor(255/s);
@@ -48,16 +62,16 @@ const core=function core(){
  }
  const signature=q=>[q.mode,q.e,q.octet,q.k].join(':');
  function eligible(q,mode,powers,domain){
-  return q.mode===mode&&powers.includes(q.e)&&(mode==='cidr'||q.octet>=minFor(domain));
+  return q.mode===mode&&powers.includes(q.e)&&(mode==='cidr'||mode==='list'||q.octet>=minFor(domain));
  }
  function weight(entry){return 1+4*((entry?.total-entry?.correct||0)+1)/((entry?.total||0)+2);}
  function median(values){if(!values.length)return null;const a=[...values].sort((x,y)=>x-y),m=Math.floor(a.length/2);return a.length%2?a[m]:(a[m-1]+a[m])/2;}
- return {randomInt,boundary,minFor,modes,makeQuestion,signature,eligible,weight,median};
+ return {randomInt,boundary,minFor,modes,makeQuestion,signature,eligible,weight,median,gradeList};
 };
 const app=function app(C,doc,win,clock){
  'use strict';
  const $=id=>doc.getElementById(id);
- const {randomInt,boundary,modes,makeQuestion,signature,eligible,weight,median}=C;
+ const {randomInt,boundary,modes,makeQuestion,signature,eligible,weight,median,gradeList}=C;
  const storageKey='corellia.subnet-trainer.v1.1';
  const defaults={mode:'boundary',domain:0,powers:[2,3,4,5],adaptive:false,timed:false,showMap:true};
  let saved={settings:{...defaults},history:{},missed:{}},storageOK=true;
@@ -77,12 +91,12 @@ const app=function app(C,doc,win,clock){
  }catch{storageOK=false;}
  let cfg=saved.settings,question=null,answered=false,correct=0,total=0,streak=0,clockState=null;
  const buttons=new Map();
- const key=(mode=cfg.mode,domain=cfg.domain)=>mode+':'+(mode==='cidr'?0:domain);
+ const key=(mode=cfg.mode,domain=cfg.domain)=>mode+':'+(['cidr','list'].includes(mode)?0:domain);
  function persist(){try{win.localStorage.setItem(storageKey,JSON.stringify(saved));storageOK=true;}catch{storageOK=false;}$('storageNote').textContent=storageOK?'Saved locally in this browser.':'Local storage unavailable; this session is not saved.';}
  function bucket(){return saved.history[key()]??={};}
  function missed(){return saved.missed[key()]??=[];}
  function sync(){
-  $('mode').value=cfg.mode;$('domain').value=String(cfg.domain);$('domain').disabled=cfg.mode==='cidr';
+  $('mode').value=cfg.mode;$('domain').value=String(cfg.domain);$('domain').disabled=['cidr','list'].includes(cfg.mode);
   $('adaptive').checked=cfg.adaptive;$('timed').checked=cfg.timed;$('showMap').checked=cfg.showMap;
   $('modeHint').textContent=modes[cfg.mode].hint;
   for(const [e,b] of buttons){b.setAttribute('aria-pressed',String(cfg.powers.includes(e)));b.disabled=cfg.powers.length===1&&cfg.powers.includes(e);}
@@ -123,22 +137,25 @@ const app=function app(C,doc,win,clock){
  }
  function ignoreTime(){if(!answered&&clockState){stopClock();clockState.ignored=true;timingUI();}}
  function setPrompt(q){
-  const s=2**q.e,single=q.mode==='missing'||q.mode==='cidr';
+  const s=2**q.e,single=['missing','cidr','list'].includes(q.mode);
   $('numbers').classList.toggle('single',single);$('rightBox').hidden=single;
   $('octet').className=q.mode==='missing'?'sequence':'';
-  $('leftLabel').textContent={boundary:'Target octet',next:'Target octet',multiples:'Block size',missing:'Complete the sequence',cidr:'CIDR prefix'}[q.mode];
+  $('leftLabel').textContent={boundary:'Target octet',next:'Target octet',multiples:'Block size',missing:'Complete the sequence',cidr:'CIDR prefix',list:'Power of two'}[q.mode];
   $('rightLabel').textContent=q.mode==='multiples'?'Multiplier':'Block size';
   if(q.mode==='multiples'){$('octet').textContent=s;$('exponent').textContent='× '+q.k;}
   else if(q.mode==='missing'){$('octet').textContent=(q.answer-s)+' · ? · '+(q.answer+s);}
+  else if(q.mode==='list'){$('octet').replaceChildren(doc.createTextNode('2'));const sup=doc.createElement('sup');sup.textContent=q.e;$('octet').append(sup);}
   else if(q.mode==='cidr'){$('octet').textContent='/'+(32-q.e);}
   else{$('octet').textContent=q.octet;$('exponent').replaceChildren(doc.createTextNode('2'));const sup=doc.createElement('sup');sup.textContent=q.e;$('exponent').append(sup);}
   $('answerLabel').textContent=modes[q.mode].label;
+  const list=q.mode==='list';$('answer').hidden=list;$('listAnswer').hidden=!list;$('entry').classList.toggle('listEntry',list);$('answerLabel').htmlFor=list?'listAnswer':'answer';$('keyboardHint').textContent=list?'Ctrl+Enter: check · Enter: next after grading':'Enter: check / next';
  }
+ function field(){return $(question?.mode==='list'?'listAnswer':'answer');}
  function next(focus=true){
   stopClock();question=choose();answered=false;setPrompt(question);
-  $('answer').value='';$('answer').readOnly=false;$('answer').removeAttribute('aria-invalid');$('submit').textContent='Check';$('skip').disabled=false;$('discard').disabled=false;
-  $('feedback').className='';$('feedback').textContent='Type your answer, then press Enter.';$('visual').hidden=true;$('visual').open=false;
-  if(focus)$('answer').focus();startClock();
+  for(const id of ['answer','listAnswer']){const f=$(id);f.value='';f.readOnly=false;f.removeAttribute('aria-invalid');}$('submit').textContent='Check';$('skip').disabled=false;$('discard').disabled=false;
+  $('feedback').className='';$('feedback').textContent=question.mode==='list'?'Enter your complete list, then select Check.':'Type your answer, then press Enter.';$('visual').hidden=true;$('visual').open=false;
+  if(focus)field().focus();startClock();
  }
  function explain(q){
   if(q.mode==='cidr')return '/'+(32-q.e)+' → 32 − '+(32-q.e)+' = '+q.e+' → 2^'+q.e+' = '+q.answer+'.';
@@ -148,9 +165,16 @@ const app=function app(C,doc,win,clock){
   if(q.mode==='next')return 'Current range: '+lo+'–'+(lo+s-1)+'. Next: '+q.answer+(q.answer===256?' (rollover to 0 in the next octet).':'.');
   return 'Range: '+lo+'–'+(lo+s-1)+' (block size '+s+').';
  }
- function visual(q){
+ function visual(q,listResult=null){
   const panel=$('visual');if(q.mode==='cidr'){panel.hidden=true;return;}
   panel.hidden=false;panel.open=cfg.showMap;
+  if(q.mode==='list'){
+   $('visualCaption').textContent='Blue: correct multiples. Orange: missed multiples or incorrect entries within the octet.';
+   const map=$('map');map.replaceChildren();$('subdivision').replaceChildren();$('anchor').textContent='';
+   const s=2**q.e,missing=new Set(listResult?.missing||[]),extra=new Set(listResult?.extra||[]);
+   for(let n=0;n<256;n++){const cell=doc.createElement('span');cell.textContent=n;cell.className=[Math.floor(n/s)%2?'alt':'',n%s===0?'target':'',missing.has(n)?'missed':'',extra.has(n)?'extra':'',n%64===0?'reference':''].filter(Boolean).join(' ');map.append(cell);}
+   return;
+  }
   const s=2**q.e,lo=boundary(q.octet,q.e),nextMode=q.mode==='next';
   $('visualCaption').textContent='Bold numbers are block starts. Blue = target block; bright blue = target. '+(nextMode?'Outlined next boundary: '+q.answer+(q.answer===256?' (outside the grid).':'.'):'Outlined answer: '+q.answer+'.')+' Underlined numbers are 64-step anchors.';
   const map=$('map');map.replaceChildren();
@@ -173,11 +197,12 @@ const app=function app(C,doc,win,clock){
  }
  function grade(skipped=false){
   if(answered)return;
-  const raw=$('answer').value.trim(),max=question.mode==='next'?256:255;
-  if(!skipped&&(!/^\d{1,3}$/.test(raw)||Number(raw)>max)){
-   $('feedback').className='bad';$('feedback').textContent='Enter a whole number from 0 through '+max+'.';$('answer').setAttribute('aria-invalid','true');$('answer').focus();return;
+  const raw=field().value.trim(),max=question.mode==='next'?256:255,isList=question.mode==='list';
+  const result=isList?gradeList(raw,question.e):null;
+  if(!skipped&&(isList?!result.valid:(!/^\d{1,3}$/.test(raw)||Number(raw)>max))){
+   $('feedback').className='bad';$('feedback').textContent=isList?'Enter whole numbers separated by spaces, commas or newlines.':'Enter a whole number from 0 through '+max+'.';field().setAttribute('aria-invalid','true');field().focus();return;
   }
-  const duration=elapsed(),ok=!skipped&&Number(raw)===question.answer;
+  const duration=elapsed(),ok=!skipped&&(isList?result.ok:Number(raw)===question.answer);
   stopClock();answered=true;
   total++;if(ok){correct++;streak++;}else streak=0;
   const b=bucket(),e=question.e,v=b[e]??={total:0,correct:0,times:[]};v.total++;if(ok)v.correct++;
@@ -186,9 +211,14 @@ const app=function app(C,doc,win,clock){
   if(idx>=0)pool.splice(idx,1);
   if(!ok){pool.push({...question});if(pool.length>80)pool.shift();}
   persist();stats();
-  $('feedback').className=ok?'good':'bad';$('feedback').textContent=(skipped?'Skipped. Correct answer: '+question.answer+'. ':ok?'Correct! ':'Not quite. Correct answer: '+question.answer+'. ')+explain(question);
-  $('answer').removeAttribute('aria-invalid');$('answer').readOnly=true;$('submit').textContent='Next';$('skip').disabled=true;$('discard').disabled=true;
-  visual(question);timingUI();$('submit').focus();
+  $('feedback').className=ok?'good':'bad';
+  if(isList){
+   const lines=[skipped?'Skipped.':ok?'Correct! Every multiple in order.':'Not quite. Review your list below.'];
+   if(!skipped&&!ok){if(result.missing.length)lines.push('Missing: '+result.missing.join(', '));if(result.extra.length)lines.push('Incorrect: '+result.extra.join(', '));if(result.duplicates.length)lines.push('Repeated: '+result.duplicates.join(', '));if(!result.ordered&&!result.duplicates.length)lines.push('Check ascending order.');}
+   lines.push('Correct sequence: '+result.expected.join(', '));$('feedback').textContent=lines.join('\n');
+  }else $('feedback').textContent=(skipped?'Skipped. Correct answer: '+question.answer+'. ':ok?'Correct! ':'Not quite. Correct answer: '+question.answer+'. ')+explain(question);
+  field().removeAttribute('aria-invalid');field().readOnly=true;$('submit').textContent='Next';$('skip').disabled=true;$('discard').disabled=true;
+  visual(question,isList&&!skipped?result:null);timingUI();$('submit').focus();
  }
  function changed(){sync();persist();stats();next();}
  for(let e=1;e<=7;e++){
@@ -204,6 +234,7 @@ const app=function app(C,doc,win,clock){
  $('timed').addEventListener('change',()=>{cfg.timed=$('timed').checked;ignoreTime();persist();timingUI();});
  $('showMap').addEventListener('change',()=>{cfg.showMap=$('showMap').checked;persist();if(answered)$('visual').open=cfg.showMap;});
  $('quiz').addEventListener('submit',ev=>{ev.preventDefault();if(answered)next();else grade();});
+ $('listAnswer').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&(ev.ctrlKey||ev.metaKey)){ev.preventDefault();if(!answered)grade();}});
  $('skip').addEventListener('click',()=>grade(true));
  $('discard').addEventListener('click',()=>{if(!answered)next();});
  $('pause').addEventListener('click',()=>{if(answered||clockState.ignored)return;if(clockState.paused){clockState.paused=false;clockState.started=clock();}else{stopClock();clockState.paused=true;}timingUI();});
