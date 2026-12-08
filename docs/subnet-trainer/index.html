@@ -8,7 +8,7 @@
 <header><div class="eyebrow">Corellia / Network+ practice</div><h1>Subnet Boundary Trainer</h1><p>Build automatic recall of powers of two and subnet boundaries.</p></header>
 <section aria-label="Practice settings">
 <div class="setting"><div><label for="mode">Practice mode</label><select id="mode"><option value="boundary">Subnet boundary</option><option value="multiples">Multiples recall</option><option value="missing">Missing boundary</option><option value="list">Full sequence recall</option><option value="next">Next subnet</option><option value="cidr">CIDR → block size</option></select></div><div><label for="domain">Number range</label><select id="domain"><option value="0">All: 0–255</option><option value="100">Above 100: 101–255</option><option value="128">Upper half: 128–255</option></select></div></div>
-<p id="modeHint" class="muted"></p><h2>Practice powers</h2><div class="options" id="powers"></div><div class="options" style="margin-top:10px"><button type="button" id="focus">Focus: 4 / 8 / 16 / 32</button><button type="button" id="all">All: 2–128</button></div>
+<p id="modeHint" class="muted"></p><div id="sequenceSetting" class="setting" hidden><div><label for="sequencePower">Sequence power</label><select id="sequencePower"><option value="random">Random (selected powers)</option><option value="1">2¹ — 2</option><option value="2">2² — 4</option><option value="3">2³ — 8</option><option value="4">2⁴ — 16</option><option value="5">2⁵ — 32</option><option value="6">2⁶ — 64</option><option value="7">2⁷ — 128</option></select></div></div><div id="powerSettings"><h2>Practice powers</h2><div class="options" id="powers"></div><div class="options" style="margin-top:10px"><button type="button" id="focus">Focus: 4 / 8 / 16 / 32</button><button type="button" id="all">All: 2–128</button></div></div>
 <div class="checks"><label><input type="checkbox" id="adaptive"> Adaptive practice</label><label><input type="checkbox" id="timed"> Optional timing</label><label><input type="checkbox" id="showMap" checked> Visual feedback</label></div>
 <p class="muted" style="font-size:12px;margin-bottom:0">Adaptive practice uses accuracy, never speed. Settings and practice history stay in this browser.</p>
 </section>
@@ -21,8 +21,8 @@
 <details id="visual" hidden><summary>Visual explanation</summary><p class="muted" id="visualCaption" style="font-size:13px"></p><div id="map" class="map" aria-hidden="true"></div><div id="subdivision"></div><p class="muted" id="anchor" style="font-size:13px"></p></details>
 </section>
 <section><details id="history" style="margin:0"><summary>Practice history · by power</summary><p class="muted" style="font-size:13px">Lifetime results for the selected mode and number range. Timing shows the median of the last 40 eligible correct answers per power; paused intervals are excluded. Focus loss, manually ignored samples, skips, and answers taking over 60 active seconds are not timed.</p><table><thead><tr><th>Power / block</th><th>Correct</th><th>Accuracy</th><th>Median time</th></tr></thead><tbody id="rows"></tbody></table><p id="storageNote" class="muted" style="font-size:12px"></p><div class="options"><button id="reset" type="button">Reset session</button><button id="clear" type="button">Clear saved history</button></div></details></section>
-<details><summary>How it works</summary><p>Find the greatest multiple no larger than the octet. For 43 with 2⁵ = 32, the range is 32–63. Enter 32. For next subnet mode, enter the first boundary strictly after the target, even when the target is already a boundary. Enter 256 for a rollover to 0 in the next octet.</p><p>Multiples and missing-boundary modes filter by the answer rather than an input octet. CIDR uses the last octet (/25–/31) and ignores the range filter. Full sequence recall also ignores the range filter: enter every multiple from 0 to 255, in ascending order, separated by spaces, dots, commas or newlines. Include 0; do not include 256. No count, hints or validation appear while typing. Skip/reveal counts as incorrect; discard is unscored. No question ever advances automatically.</p><p>Adaptive mode weights powers with more mistakes and sometimes repeats a missed question. Timing is off by default, stops on submission, and is never part of adaptive weighting.</p></details>
-<p class="version">v1.2.1 · Local practice only · No accounts, dependencies or network requests.</p>
+<details><summary>How it works</summary><p>Find the greatest multiple no larger than the octet. For 43 with 2⁵ = 32, the range is 32–63. Enter 32. For next subnet mode, enter the first boundary strictly after the target, even when the target is already a boundary. Enter 256 for a rollover to 0 in the next octet.</p><p>Multiples and missing-boundary modes filter by the answer rather than an input octet. CIDR uses the last octet (/25–/31) and ignores the range filter. Full sequence recall offers a fixed-power drill or Random using your selected practice powers. Fixed-power drills override random/adaptive selection without changing your other practice settings. Full sequence recall also ignores the range filter: enter every multiple from 0 to 255, in ascending order, separated by spaces, dots, commas or newlines. Include 0; do not include 256. No count, hints or validation appear while typing. Skip/reveal counts as incorrect; discard is unscored. No question ever advances automatically.</p><p>Adaptive mode weights powers with more mistakes and sometimes repeats a missed question. Timing is off by default, stops on submission, and is never part of adaptive weighting.</p></details>
+<p class="version">v1.2.2 · Local practice only · No accounts, dependencies or network requests.</p>
 </main><script>
 const core=function core(){
  const randomInt=n=>Math.floor(Math.random()*n);
@@ -73,7 +73,7 @@ const app=function app(C,doc,win,clock){
  const $=id=>doc.getElementById(id);
  const {randomInt,boundary,modes,makeQuestion,signature,eligible,weight,median,gradeList}=C;
  const storageKey='corellia.subnet-trainer.v1.1';
- const defaults={mode:'boundary',domain:0,powers:[2,3,4,5],adaptive:false,timed:false,showMap:true};
+ const defaults={mode:'boundary',domain:0,powers:[2,3,4,5],sequencePower:'random',adaptive:false,timed:false,showMap:true};
  let saved={settings:{...defaults},history:{},missed:{}},storageOK=true;
  try{
   const raw=win.localStorage.getItem(storageKey);
@@ -84,6 +84,7 @@ const app=function app(C,doc,win,clock){
    if(![0,100,128].includes(saved.settings.domain))saved.settings.domain=0;
    const p=Array.isArray(s.powers)?[...new Set(s.powers.filter(e=>Number.isInteger(e)&&e>=1&&e<=7))]:[];
    saved.settings.powers=p.length?p:defaults.powers;
+   if(!['random','1','2','3','4','5','6','7'].includes(saved.settings.sequencePower))saved.settings.sequencePower='random';
    for(const b of ['adaptive','timed','showMap'])saved.settings[b]=typeof s[b]==='boolean'?s[b]:defaults[b];
    if(o.history&&typeof o.history==='object')saved.history=o.history;
    if(o.missed&&typeof o.missed==='object')saved.missed=o.missed;
@@ -99,6 +100,9 @@ const app=function app(C,doc,win,clock){
   $('mode').value=cfg.mode;$('domain').value=String(cfg.domain);$('domain').disabled=['cidr','list'].includes(cfg.mode);
   $('adaptive').checked=cfg.adaptive;$('timed').checked=cfg.timed;$('showMap').checked=cfg.showMap;
   $('modeHint').textContent=modes[cfg.mode].hint;
+  const list=cfg.mode==='list',fixed=list&&cfg.sequencePower!=='random';
+  $('sequenceSetting').hidden=!list;$('sequencePower').value=cfg.sequencePower;$('powerSettings').hidden=fixed;$('adaptive').disabled=fixed;
+  if(fixed)$('modeHint').textContent+=' Fixed power: repeat the same sequence until you change it.';
   for(const [e,b] of buttons){b.setAttribute('aria-pressed',String(cfg.powers.includes(e)));b.disabled=cfg.powers.length===1&&cfg.powers.includes(e);}
  }
  function stats(){
@@ -114,6 +118,7 @@ const app=function app(C,doc,win,clock){
   }
  }
  function choose(){
+  if(cfg.mode==='list'&&cfg.sequencePower!=='random')return makeQuestion('list',Number(cfg.sequencePower),cfg.domain);
   const p=cfg.powers,b=bucket(),pool=missed().filter(q=>eligible(q,cfg.mode,p,cfg.domain)&&(!question||signature(q)!==signature(question)));
   if(cfg.adaptive&&pool.length&&Math.random()<.25)return {...pool[randomInt(pool.length)]};
   let q;
@@ -228,6 +233,7 @@ const app=function app(C,doc,win,clock){
  }
  $('mode').addEventListener('change',()=>{cfg.mode=$('mode').value;changed();});
  $('domain').addEventListener('change',()=>{cfg.domain=Number($('domain').value);changed();});
+ $('sequencePower').addEventListener('change',()=>{cfg.sequencePower=$('sequencePower').value;changed();});
  $('focus').addEventListener('click',()=>{cfg.powers=[2,3,4,5];changed();});
  $('all').addEventListener('click',()=>{cfg.powers=[1,2,3,4,5,6,7];changed();});
  $('adaptive').addEventListener('change',()=>{cfg.adaptive=$('adaptive').checked;persist();});
