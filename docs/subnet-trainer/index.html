@@ -21,8 +21,8 @@
 <details id="visual" hidden><summary>Visual explanation</summary><p class="muted" id="visualCaption" style="font-size:13px"></p><div id="map" class="map" aria-hidden="true"></div><div id="subdivision"></div><p class="muted" id="anchor" style="font-size:13px"></p></details>
 </section>
 <section><details id="history" style="margin:0"><summary>Practice history · by power</summary><p class="muted" style="font-size:13px">Lifetime results for the selected mode and number range. Timing shows the median of the last 40 eligible correct answers per power; paused intervals are excluded. Focus loss, manually ignored samples, skips, and answers taking over 60 active seconds are not timed.</p><table><thead><tr><th>Power / block</th><th>Correct</th><th>Accuracy</th><th>Median time</th></tr></thead><tbody id="rows"></tbody></table><p id="storageNote" class="muted" style="font-size:12px"></p><div class="options"><button id="reset" type="button">Reset session</button><button id="clear" type="button">Clear saved history</button></div></details></section>
-<details><summary>How it works</summary><p>Find the greatest multiple no larger than the octet. For 43 with 2⁵ = 32, the range is 32–63. Enter 32. For next subnet mode, enter the first boundary strictly after the target, even when the target is already a boundary. Enter 256 for a rollover to 0 in the next octet.</p><p>Multiples and missing-boundary modes filter by the answer rather than an input octet. CIDR uses the last octet (/25–/31) and ignores the range filter. Full sequence recall also ignores the range filter: enter every multiple from 0 to 255, in ascending order, separated by spaces, commas or newlines. Include 0; do not include 256. No count, hints or validation appear while typing. Skip/reveal counts as incorrect; discard is unscored. No question ever advances automatically.</p><p>Adaptive mode weights powers with more mistakes and sometimes repeats a missed question. Timing is off by default, stops on submission, and is never part of adaptive weighting.</p></details>
-<p class="version">v1.2 · Local practice only · No accounts, dependencies or network requests.</p>
+<details><summary>How it works</summary><p>Find the greatest multiple no larger than the octet. For 43 with 2⁵ = 32, the range is 32–63. Enter 32. For next subnet mode, enter the first boundary strictly after the target, even when the target is already a boundary. Enter 256 for a rollover to 0 in the next octet.</p><p>Multiples and missing-boundary modes filter by the answer rather than an input octet. CIDR uses the last octet (/25–/31) and ignores the range filter. Full sequence recall also ignores the range filter: enter every multiple from 0 to 255, in ascending order, separated by spaces, dots, commas or newlines. Include 0; do not include 256. No count, hints or validation appear while typing. Skip/reveal counts as incorrect; discard is unscored. No question ever advances automatically.</p><p>Adaptive mode weights powers with more mistakes and sometimes repeats a missed question. Timing is off by default, stops on submission, and is never part of adaptive weighting.</p></details>
+<p class="version">v1.2.1 · Local practice only · No accounts, dependencies or network requests.</p>
 </main><script>
 const core=function core(){
  const randomInt=n=>Math.floor(Math.random()*n);
@@ -31,8 +31,8 @@ const core=function core(){
  const gradeList=function gradeList(raw,e){
  const expected=Array.from({length:256/2**e},(_,i)=>i*2**e);
  const input=raw.trim();
- if(!input||!/^\d+(?:[\s,]+\d+)*$/.test(input))return {valid:false,expected};
- const values=input.split(/[\s,]+/).map(Number);
+ if(!input||!/^\d+(?:[\s,.]+\d+)*$/.test(input))return {valid:false,expected};
+ const values=input.split(/[\s,.]+/).map(Number);
  if(values.some(n=>!Number.isSafeInteger(n)))return {valid:false,expected};
  const seen=new Set(),duplicates=new Set();
  for(const n of values){if(seen.has(n))duplicates.add(n);seen.add(n);}
@@ -43,7 +43,7 @@ const core=function core(){
  const modes={
  boundary:{hint:'Find the lowest number in the range containing the octet.',label:'Lowest number in the range'},
  multiples:{hint:'Recall the product directly. The product is within the selected number range.',label:'Product'},
- list:{hint:'List every multiple from 0 through 255 in ascending order. Include 0; exclude 256. No feedback until submission.',label:'All multiples (spaces, commas or newlines)'},
+ list:{hint:'List every multiple from 0 through 255 in ascending order. Include 0; exclude 256. No feedback until submission.',label:'All multiples (spaces, dots, commas or newlines)'},
  missing:{hint:'Fill the missing multiple between its two neighbors. 256 is the next-octet boundary.',label:'Missing boundary'},
  next:{hint:'Find the first boundary strictly after the target. Use 256 for an octet rollover.',label:'Next subnet boundary'},
  cidr:{hint:'Recall the block size for a last-octet CIDR prefix (/25–/31).',label:'Block size'}
@@ -148,7 +148,7 @@ const app=function app(C,doc,win,clock){
   else if(q.mode==='cidr'){$('octet').textContent='/'+(32-q.e);}
   else{$('octet').textContent=q.octet;$('exponent').replaceChildren(doc.createTextNode('2'));const sup=doc.createElement('sup');sup.textContent=q.e;$('exponent').append(sup);}
   $('answerLabel').textContent=modes[q.mode].label;
-  const list=q.mode==='list';$('answer').hidden=list;$('listAnswer').hidden=!list;$('entry').classList.toggle('listEntry',list);$('answerLabel').htmlFor=list?'listAnswer':'answer';$('keyboardHint').textContent=list?'Ctrl+Enter: check · Enter: next after grading':'Enter: check / next';
+  const list=q.mode==='list';$('answer').hidden=list;$('listAnswer').hidden=!list;$('entry').classList.toggle('listEntry',list);$('answerLabel').htmlFor=list?'listAnswer':'answer';$('keyboardHint').textContent=list?'Enter: check / next · Shift+Enter: new line':'Enter: check / next';
  }
  function field(){return $(question?.mode==='list'?'listAnswer':'answer');}
  function next(focus=true){
@@ -200,7 +200,7 @@ const app=function app(C,doc,win,clock){
   const raw=field().value.trim(),max=question.mode==='next'?256:255,isList=question.mode==='list';
   const result=isList?gradeList(raw,question.e):null;
   if(!skipped&&(isList?!result.valid:(!/^\d{1,3}$/.test(raw)||Number(raw)>max))){
-   $('feedback').className='bad';$('feedback').textContent=isList?'Enter whole numbers separated by spaces, commas or newlines.':'Enter a whole number from 0 through '+max+'.';field().setAttribute('aria-invalid','true');field().focus();return;
+   $('feedback').className='bad';$('feedback').textContent=isList?'Enter whole numbers separated by spaces, dots, commas or newlines.':'Enter a whole number from 0 through '+max+'.';field().setAttribute('aria-invalid','true');field().focus();return;
   }
   const duration=elapsed(),ok=!skipped&&(isList?result.ok:Number(raw)===question.answer);
   stopClock();answered=true;
@@ -234,7 +234,8 @@ const app=function app(C,doc,win,clock){
  $('timed').addEventListener('change',()=>{cfg.timed=$('timed').checked;ignoreTime();persist();timingUI();});
  $('showMap').addEventListener('change',()=>{cfg.showMap=$('showMap').checked;persist();if(answered)$('visual').open=cfg.showMap;});
  $('quiz').addEventListener('submit',ev=>{ev.preventDefault();if(answered)next();else grade();});
- $('listAnswer').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&(ev.ctrlKey||ev.metaKey)){ev.preventDefault();if(!answered)grade();}});
+ $('listAnswer').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing){ev.preventDefault();if(ev.repeat)return;if(answered)next();else grade();}});
+ $('submit').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.repeat)ev.preventDefault();});
  $('skip').addEventListener('click',()=>grade(true));
  $('discard').addEventListener('click',()=>{if(!answered)next();});
  $('pause').addEventListener('click',()=>{if(answered||clockState.ignored)return;if(clockState.paused){clockState.paused=false;clockState.started=clock();}else{stopClock();clockState.paused=true;}timingUI();});
